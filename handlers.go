@@ -93,7 +93,7 @@ func handlerAgg(s *state, cmd command) error {
 	}
 
 	ticker := time.NewTicker(timeBetweenRequests)
-	fmt.Printf("\nCollecting feeds every %v", timeBetweenRequests)
+	fmt.Printf("\nCollecting feeds every %v\n", timeBetweenRequests)
 	for ; ; <-ticker.C {
 		scrapeFeeds(s)
 	}
@@ -192,7 +192,11 @@ func handlerFollow(s *state, cmd command, user database.User) error {
 
 	_, err = s.db.CreateFeedFollow(context.Background(), feedFollowParams)
 	if err != nil {
-		return err
+		if strings.Contains(err.Error(), "duplicate key") == true {
+			log.Fatalf("you are already following %s", feed.Name)
+		} else {
+			return err
+		}
 	}
 
 	fmt.Println(user.Name)
@@ -263,7 +267,7 @@ func handlerBrowse(s *state, cmd command, user database.User) error {
 		return err
 	}
 	for _, post := range posts {
-		fmt.Print(post)
+		fmt.Printf("%+v", post)
 	}
 
 	return nil

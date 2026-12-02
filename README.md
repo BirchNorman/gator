@@ -21,15 +21,15 @@ exit
 cd sql/schema
 goose postgres 'postgres://username:@localhost:5432/gator' up // replace username with your system username
 
-RUN THE GATOR COMMANDS
+RUN THE GATOR COMMANDS // first make sure PostgreSQL is running
 
 gator register username // sets current_user_name in ~/.gatorconfig.json to the input username
 gator login username // sets current_user_name in ~/.gatorconfig.json to a registered username
 gator reset
-gator users
+gator listusers
 gator addfeed name url // current user automatically follows feed
-gator feeds
+gator listfeeds
 gator follow url
 gator unfollow url
-gator agg durationstring // run before browse to scrape feeds
+gator agg durationstring // run before browse to create posts, exit agg with keys Control + C
 gator browse limit // limit is optional and defaults to 2 posts

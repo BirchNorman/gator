@@ -148,6 +148,7 @@ func scrapeFeeds(s *state) error {
 				log.Printf("%v", err)
 			}
 		}
+		log.Print("post created")
 
 	}
 
